@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Web Dev on บล็อค atlastseason</title>
+		<link>http://localhost:1313/th/tags/web-dev/</link>
+		<description>Recent content in Web Dev on บล็อค atlastseason</description>
+		<generator>Hugo</generator>
+		<language>th-th</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 03 Jan 2025 21:21:43 +0700</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/th/tags/web-dev/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>New Hugo Blog</title>
+				<link>http://localhost:1313/th/250103-new-hugo-blog-/</link>
+				<pubDate>Fri, 03 Jan 2025 21:21:43 +0700</pubDate>
+				<guid>http://localhost:1313/th/250103-new-hugo-blog-/</guid>
+				<description>&lt;h2 id=&#34;ฮลเหล-เจอกนอกแลวนะงบ&#34;&gt;ฮัลเหล เจอกันอีกแล้วนะงับ&lt;/h2&gt;&#xA;&lt;p&gt;ตอนนี้ผมได้ทำการเปิดตัวเว็บบล็อคพรีอัลฟ่าเบต้าเทสใหม่โดยใช้ Hugo เป็นที่เรียบร้อยจ้า!&lt;/p&gt;&#xA;&lt;p&gt;เย้!!!&lt;/p&gt;&#xA;&lt;p&gt;มีอีกหลายสิ่งอย่างที่ต้องทำ ตอนนี้ผมก็ไล่เอางานอัพเดทลงใหม่ แอบเหมือนทำงานหลายรอบอยู่ แต่คิดซะว่าทำซ้ำเพื่อให้เข้าใจ และจะได้ไปต่อกับสิ่งดีๆใหม่ๆล่าสุด ไม่ติดกับอดีต&lt;/p&gt;&#xA;&lt;p&gt;ตอนนี้ก็สามารถไล่ลงงานที่เคยลงจากเว็บต่างๆได้ละ มารอดูกัน!&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

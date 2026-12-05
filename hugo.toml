@@ -1,0 +1,34 @@
+baseURL = 'https://blog.atlastseason.art/'
+theme = 'ananke'
+
+
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = true
+disableDefaultLanguageRedirect = false
+[languages]
+  [languages.en]
+    label = 'English'
+    contentdir = 'content/en'
+    locale = 'en-us'
+    title = 'atlastseason BLOGS'
+    weight = 1
+  [languages.th]
+    label = 'ภาษาไทย'
+    contentdir = 'content/th'
+    title = 'บล็อค atlastseason'
+    locale = 'th-th'
+    weight = 2
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+  [[menus.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 20

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Behind the art: The Art Hoarder has been founded!  | atlastseason BLOGS</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="
+He has been founded!
+This illustration came from my first snippets of me complaining about my unfinished work that gets piled behind the scene - that might not be able to see the light.
+They collected over the years - decade even - so that when I’ve got the courage to revisit them; It overwhelms me completely.">
+    <meta name="generator" content="Hugo 0.170.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    
+
+    <link rel="stylesheet" href="/ananke/css/main.css">
+    <script>
+  (function () {
+    "use strict";
+
+    
+    
+    function revealButtons() {
+      var buttons = document.querySelectorAll(".code-block .code-copy[hidden]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].hidden = false;
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", revealButtons);
+    } else {
+      revealButtons();
+    }
+
+    function flash(button) {
+      var label = button.querySelector(".code-copy-label");
+      var previous = label ? label.textContent : null;
+      button.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      window.setTimeout(function () {
+        button.classList.remove("is-copied");
+        if (label && previous !== null) label.textContent = previous;
+      }, 2000);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyFrom(button) {
+      var container = button.closest(".code-block");
+      if (!container) return;
+      var pre = container.querySelector("pre");
+      if (!pre) return;
+      var source = pre.querySelector("code") || pre;
+      var text = source.innerText;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { flash(button); },
+          function () { if (legacyCopy(text)) flash(button); }
+        );
+      } else if (legacyCopy(text)) {
+        flash(button);
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".code-copy");
+      if (button) copyFrom(button);
+    });
+  })();
+</script><script>
+  (function () {
+    "use strict";
+
+    
+    document.documentElement.classList.add("ananke-js");
+
+    
+    var openButton = null;
+    var hoverCloseTimer = null;
+    var lastNavigationFocus = null;
+    var desktopMedia = window.matchMedia("(min-width: 60em)");
+    var hoverMedia = window.matchMedia("(min-width: 60em) and (hover: hover) and (pointer: fine)");
+
+    function controlled(button) {
+      return document.getElementById(button.getAttribute("aria-controls"));
+    }
+
+    function setSubmenu(button, expanded) {
+      var submenu = controlled(button);
+      if (!submenu || !desktopMedia.matches) return;
+      window.clearTimeout(hoverCloseTimer);
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      submenu.hidden = !expanded;
+      submenu.classList.remove("ananke-submenu-flip");
+      if (expanded) {
+        
+        
+        var rect = submenu.getBoundingClientRect();
+        if (rect.right > document.documentElement.clientWidth || rect.left < 0) {
+          submenu.classList.add("ananke-submenu-flip");
+        }
+      }
+      openButton = expanded ? button : null;
+    }
+
+    function closeSubmenu(returnFocus) {
+      var button = openButton;
+      if (!button) return;
+      setSubmenu(button, false);
+      if (returnFocus) button.focus();
+    }
+
+    function setMenu(button, expanded) {
+      var nav = button.closest(".ananke-nav");
+      if (!nav) return;
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      nav.classList.toggle("ananke-nav-collapsed", !expanded);
+      nav.classList.toggle("ananke-nav-expanded", expanded);
+    }
+
+    function enhanceHover(button) {
+      var item = button.parentNode;
+      var menu = button.closest("[data-submenu-mode]");
+      if (!menu || menu.dataset.submenuMode !== "hover") return;
+      item.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "mouse" || !hoverMedia.matches) return;
+        window.clearTimeout(hoverCloseTimer);
+        if (openButton === button) return;
+        
+        if (openButton && controlled(openButton).contains(document.activeElement)) return;
+        closeSubmenu(false);
+        setSubmenu(button, true);
+      });
+      item.addEventListener("pointerleave", function (event) {
+        if (event.pointerType !== "mouse" || !hoverMedia.matches) return;
+        
+        hoverCloseTimer = window.setTimeout(function () {
+          if (openButton === button && !item.contains(document.activeElement)) {
+            closeSubmenu(false);
+          }
+        }, 200);
+      });
+    }
+
+    hoverMedia.addEventListener("change", function () {
+      if (openButton && openButton.closest("[data-submenu-mode]").dataset.submenuMode === "hover") {
+        closeSubmenu(false);
+      }
+    });
+
+    
+    
+    function updateSubmenus() {
+      var desktop = desktopMedia.matches;
+      var active = document.activeElement;
+      
+      if (active === document.body && lastNavigationFocus) active = lastNavigationFocus;
+      var focusTarget = null;
+      window.clearTimeout(hoverCloseTimer);
+      openButton = null;
+      var buttons = document.querySelectorAll(".ananke-submenu-toggle");
+      for (var i = 0; i < buttons.length; i++) {
+        var button = buttons[i];
+        var submenu = controlled(button);
+        if (!submenu) continue;
+        submenu.hidden = desktop;
+        submenu.classList.remove("ananke-submenu-flip");
+        button.hidden = !desktop;
+        button.setAttribute("aria-expanded", "false");
+        var label = button.parentNode.querySelector(".ananke-submenu-label");
+        if (label) label.hidden = desktop;
+        var parentLink = button.parentNode.querySelector("[data-submenu-parent]");
+        if (parentLink) parentLink.hidden = desktop;
+        if (desktop && submenu.contains(active)) focusTarget = button;
+        if (!desktop && active === button) {
+          focusTarget = parentLink || submenu.querySelector("a");
+        }
+      }
+      var nav = active.closest(".ananke-nav");
+      if (nav) {
+        var menuButton = nav.querySelector(".ananke-nav-toggle");
+        var panel = menuButton && controlled(menuButton);
+        if (!desktop && panel && panel.contains(active) && nav.classList.contains("ananke-nav-collapsed")) {
+          focusTarget = menuButton;
+        } else if (desktop && active === menuButton && panel) {
+          focusTarget = panel.querySelector('a:not([hidden]), button:not([hidden])');
+        }
+      }
+      if (focusTarget) focusTarget.focus();
+    }
+
+    desktopMedia.addEventListener("change", updateSubmenus);
+
+    
+    function enhance() {
+      var menuButtons = document.querySelectorAll(".ananke-nav-toggle[hidden]");
+      for (var i = 0; i < menuButtons.length; i++) {
+        if (!controlled(menuButtons[i])) continue;
+        setMenu(menuButtons[i], false);
+        menuButtons[i].hidden = false;
+      }
+      updateSubmenus();
+      var buttons = document.querySelectorAll(".ananke-submenu-toggle");
+      for (var j = 0; j < buttons.length; j++) {
+        enhanceHover(buttons[j]);
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", enhance);
+    } else {
+      enhance();
+    }
+
+    document.addEventListener("click", function (event) {
+      var menuButton = event.target.closest(".ananke-nav-toggle");
+      if (menuButton) {
+        setMenu(menuButton, menuButton.getAttribute("aria-expanded") !== "true");
+        return;
+      }
+      var button = event.target.closest(".ananke-submenu-toggle");
+      if (button && desktopMedia.matches) {
+        var expand = button.getAttribute("aria-expanded") !== "true";
+        if (openButton && openButton !== button) closeSubmenu(false);
+        setSubmenu(button, expand);
+      } else if (openButton && !openButton.parentNode.contains(event.target)) {
+        closeSubmenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (openButton) {
+        
+        closeSubmenu(openButton.parentNode.contains(document.activeElement));
+        return;
+      }
+      var menuButton = document.querySelector('.ananke-nav-toggle[aria-expanded="true"]');
+      if (!menuButton) return;
+      var panel = controlled(menuButton);
+      var inside = panel && panel.contains(document.activeElement);
+      setMenu(menuButton, false);
+      if (inside) menuButton.focus();
+    });
+
+    
+    
+    
+    var keyboardFocus = false;
+    document.addEventListener("keydown", function () {
+      keyboardFocus = true;
+    }, true);
+    document.addEventListener("focusin", function (event) {
+      lastNavigationFocus = event.target.closest(".ananke-nav") ? event.target : null;
+    });
+    document.addEventListener("pointerdown", function () {
+      lastNavigationFocus = null;
+      keyboardFocus = false;
+    }, true);
+    document.addEventListener("focusout", function (event) {
+      if (!keyboardFocus || !openButton || !event.relatedTarget) return;
+      var item = openButton.parentNode;
+      if (item.contains(event.target) && !item.contains(event.relatedTarget)) {
+        closeSubmenu(false);
+      }
+    });
+  })();
+</script>
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/en/240912-art-of-hoarder-behind-the-scene/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/en/240912-art-of-hoarder-behind-the-scene/">
+	<meta property="og:site_name" content="atlastseason BLOGS">
+	<meta property="og:title" content="Behind the art: The Art Hoarder has been founded! ">
+	<meta property="og:description" content="He has been founded! This illustration came from my first snippets of me complaining about my unfinished work that gets piled behind the scene - that might not be able to see the light. They collected over the years - decade even - so that when I’ve got the courage to revisit them; It overwhelms me completely.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:published_time" content="2024-09-12T22:08:22+07:00">
+		<meta property="article:modified_time" content="2024-09-12T22:08:22+07:00">
+		<meta property="article:tag" content="Illustration">
+		<meta property="article:tag" content="Behind the Scene">
+
+	<meta itemprop="name" content="Behind the art: The Art Hoarder has been founded! ">
+	<meta itemprop="description" content="He has been founded! This illustration came from my first snippets of me complaining about my unfinished work that gets piled behind the scene - that might not be able to see the light. They collected over the years - decade even - so that when I’ve got the courage to revisit them; It overwhelms me completely.">
+	<meta itemprop="datePublished" content="2024-09-12T22:08:22+07:00">
+	<meta itemprop="dateModified" content="2024-09-12T22:08:22+07:00">
+	<meta itemprop="wordCount" content="741">
+	<meta itemprop="keywords" content="Illustration,Behind the Scene">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Behind the art: The Art Hoarder has been founded! ">
+	<meta name="twitter:description" content="He has been founded! This illustration came from my first snippets of me complaining about my unfinished work that gets piled behind the scene - that might not be able to see the light. They collected over the years - decade even - so that when I’ve got the courage to revisit them; It overwhelms me completely.">
+
+	
+  </head><body class="ma0 avenir bg-near-white development is-page is-page page-240912-art-of-hoarder-behind-the-scene">
+   
+  
+
+  <header>
+    <div class="bg-black">
+      <nav class="ananke-nav pv3 ph3 ph4-ns" role="navigation" data-submenu-mode="split">
+  <div class="ananke-nav-inner flex flex-wrap items-center justify-between center">
+    <div class="ananke-nav-group ananke-nav-lead flex-l items-center">
+      <a href="/en/" class="ananke-nav-brand f3 fw2 hover-white white-90 dib no-underline">
+  
+    atlastseason BLOGS
+  
+</a>
+
+    </div>
+    <button type="button" class="ananke-nav-toggle f5 white-90 hover-white" aria-expanded="false" aria-controls="ananke-nav-panel" hidden><svg class="ananke-nav-toggle-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="ananke-nav-toggle-line" d="M3 5h14"/><path class="ananke-nav-toggle-line" d="M3 10h14"/><path class="ananke-nav-toggle-line" d="M3 15h14"/></svg><span class="ananke-nav-toggle-label">Menu</span>
+    </button>
+    <div id="ananke-nav-panel" class="ananke-nav-group ananke-nav-panel flex-l items-center">
+      
+
+      <ul id="ananke-menu" class="ananke-nav-menu pl0 mr3" data-submenu-mode="split">
+  
+  <li class="ananke-nav-item list f5 f4-ns fw4 dib pr3">
+    <a class="ananke-nav-link hover-white white-90 no-underline" href="/en/" title="Home page">
+      Home
+    </a>
+  </li>
+  
+  <li class="ananke-nav-item list f5 f4-ns fw4 dib pr3">
+    <a class="ananke-nav-link hover-white white-90 no-underline" href="/en/tags/" title="Tags page">
+      Tags
+    </a>
+  </li>
+  
+</ul>
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+<main class="pb7" role="main">
+  
+
+  <article class="page-240912-art-of-hoarder-behind-the-scene flex-l mw7 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">
+    <a class="link dim" href="http://localhost:1313/en/">atlastseason BLOGS</a>
+  </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">Behind the art: The Art Hoarder has been founded! </h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2024-09-12T22:08:22+07:00">September 12, 2024</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy hyphenate serif f4 nested-links mid-gray pr4-l w-100-l"><p><img src="/en/240912-art-of-hoarder-behind-the-scene/Atlast-the-art-hoarder.jpg" alt="final version of atlast the work hoarder illustration" title="The Art Hoarder has been founded, Procreate, 16 September 2024"></p>
+<h2 id="he-has-been-founded">He has been founded!</h2>
+<p>This illustration came from my first snippets of me complaining about my unfinished work that gets piled behind the scene - that might not be able to see the light.
+They collected over the years - decade even - so that when I’ve got the courage to revisit them; It overwhelms me completely.</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/hoarding-work-thumb.jpg" alt="" title="The Origin, Remarkable, 12 September 2024"></p>
+<p>Then I think of the Illustration of the pieces about dragon hoarding things.
+It might be a long time since I saw that but it sparked the new idea of me being some kind of dragon or kobold - like acted like a hoarder of something like this.
+This sounded funny in my head - so I began to explore.</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/hoarding-dragon-example-iguanamouth-lizardshuffle.jpeg" alt="example picture that I thought of when making this artwork" title="The dragon hoarder art sets I’ve mentioned By [iguanamouth/lizardshuffle](https://lizardshuffle.tumblr.com/tagged/hoards)"></p>
+<p>I imagined myself on top of the mountains of papers, notebooks and hard drives - all of the things that stores all of my artworks, real or digitally.
+It’s a simple idea with simple layout in mind, not to much of a depth in terms of perspective or realism; Just an illustration of some freaky monster that, in a fantasy world, would be founded in caves or deep dark corners of the mountains.
+‘Cause you know, artists just like being in their own personal space that don’t want anyone near them when they’re at work (They’re the same!)</p>
+<p>Then I just sketches them quickly, roughly 15 minutes.</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/Atlast-the-hoarder-sketch.jpg" alt="" title="Sketch after forming some idea, Procreate, 15 September 2024"></p>
+<p>At first, I named him <strong>the work hoarder</strong>.
+It sounded right to me, but as I repeated the name, in my head, I’m still not satisfied with it.
+It doesn’t have a nice ring to it; But I digressed and took a break from the piece before picking it up the next day.</p>
+<p>The brushes I used for this piece contains a variety of tools - Pencil, Dry Acrylic, Dry Painted Brush.
+I’ve planned to used blur and lower values to the two back mountains to be able to push the front towards the views - as I’m establishing my foreground to be a light from a torch - or flashlight - that shone through the cave and met with this gremlin.</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/overall-paint.jpg" alt="" title="Overall Values"></p>
+<p>I just paint all the key colors and values in one layer so I haven’t got much control on the separation so I resort to use a manual brush to push some highlight into the rim of the middle pile and the gremlin (I don’t know why I kept calling him that lol)</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/underlay-colorburn.jpg" alt="" title="Using **Color Burn** - A Layer styles - to push the color underneath"></p>
+<p>And finally, some layer styles I didn’t even think of using it - <strong>Color Burn</strong>.
+I tested them on the color of the gremlin’s skins and things in the background pile; It worked!
+It just makes the underlaying color that I want pops out but still not distracted from the main point of the artwork.</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/highlight-dry-brush.jpg" alt="" title="Highlight rims with Dry brush"></p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/highlight-blur.jpg" alt="" title="Motion blurred"></p>
+<p>Then, I added the highlight rims that would push out more of the main point of the artwork; But I thought it’s too harsh so I played with the motion blur effects - and even by do it by hands!</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/glitteradd.jpg" alt="" title="Glitters added"></p>
+<p>I don’t know why I add the glitters to be honest.
+I might thought that all the objects in the pile would reflected some light back at the sources - or maybe that the pile itself was sitting there until it starts to get some unnatural elements; I’m not sure either but it makes this more magical would you think?</p>
+<h2 id="coming-back-to-the-naming-issue">Coming back to the naming issue.</h2>
+<p>As I’m working on the last thing in this piece; I’ve concluded that atlast, the art hoarder would be the final name.
+Why changing work to art? Well, first it rhymes! atlast. art.
+Second is that the word “art” would suited my expression on my line of work more than the word “work”; because work could mean anything - writing, research paper, thesis.
+They didn’t represent my message here - that I have many clutters of un-published work that I’ve sat on.
+So art it is!</p>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/name-unfinished.jpg" alt="" title="Name unfinished"></p>
+<p>As I’m finishing this artwork with the labeling; I am met with a situation.
+The word “Hoarder” doesn’t fit as a centered paragraph! -  with this layout anyway.
+So I’ve reposition it in the right corner instead.
+Add duplicated; Aligned it just to the right and below - changing the color - so that it acts like a shadow.</p>
+<h2 id="and-tada">And, Tada!</h2>
+<p><img src="/en/240912-art-of-hoarder-behind-the-scene/Atlast-the-art-hoarder.jpg" alt="" title="Final artwork!"></p>
+<p>I think this artwork delivers what I’ve imagined it - for more or least.</p>
+<p>What do you think about it? Let me know in the comment section.</p>
+<p>Until next time, Cherish you love! ❤️</p>
+<ul class="pa0">
+  
+</ul><ul class="pa0">
+  
+   <li class="list di">
+     <a href="/en/tags/illustration/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Illustration</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/en/tags/behind-the-scene/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Behind the Scene</a>
+   </li>
+  
+</ul>
+
+      
+    </div></article>
+</main><footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex flex-wrap justify-between">
+  <a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href="http://localhost:1313/en/" >
+    &copy;  atlastseason BLOGS 2026 
+  </a>
+    <div class="ph3 ph0-ns"><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
